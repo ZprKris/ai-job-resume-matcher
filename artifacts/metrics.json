@@ -1,0 +1,153 @@
+{
+  "dataset": "med2425/resume-job-fit-merged-v1",
+  "seed": 42,
+  "data": {
+    "raw_rows": 93733,
+    "conflicting_rows_removed": 0,
+    "eligible_unique_binary_pairs": 76244,
+    "sampled_rows": 12000,
+    "class_counts": {
+      "No Fit": 10824,
+      "Good Fit": 1176
+    }
+  },
+  "selected_model": "Logistic Regression",
+  "selection_metric": "validation F1",
+  "split_strategy": "60/20/20 by distinct normalized resume; jobs may recur across splits",
+  "partitions": {
+    "train": {
+      "rows": 7154,
+      "resumes": 385,
+      "good_matches": 693,
+      "bad_matches": 6461
+    },
+    "validation": {
+      "rows": 2380,
+      "resumes": 128,
+      "good_matches": 212,
+      "bad_matches": 2168
+    },
+    "test": {
+      "rows": 2466,
+      "resumes": 129,
+      "good_matches": 271,
+      "bad_matches": 2195
+    }
+  },
+  "job_overlap_train_test": 348,
+  "versions": {
+    "python": "3.11.8",
+    "sklearn": "1.9.1"
+  },
+  "config": {
+    "max_features": 8000,
+    "trees": 160
+  },
+  "models": {
+    "Keyword baseline": {
+      "threshold": 0.18,
+      "validation": {
+        "accuracy": 0.7457983193277311,
+        "precision": 0.18858954041204437,
+        "recall": 0.5613207547169812,
+        "f1": 0.2823250296559905,
+        "confusion_matrix": [
+          [
+            1656,
+            512
+          ],
+          [
+            93,
+            119
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.6638280616382806,
+        "precision": 0.18791946308724833,
+        "recall": 0.6199261992619927,
+        "f1": 0.28841201716738196,
+        "confusion_matrix": [
+          [
+            1469,
+            726
+          ],
+          [
+            103,
+            168
+          ]
+        ]
+      }
+    },
+    "Logistic Regression": {
+      "threshold": 0.69,
+      "validation": {
+        "accuracy": 0.9567226890756303,
+        "precision": 0.7823834196891192,
+        "recall": 0.7122641509433962,
+        "f1": 0.745679012345679,
+        "confusion_matrix": [
+          [
+            2126,
+            42
+          ],
+          [
+            61,
+            151
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.9545823195458232,
+        "precision": 0.8271604938271605,
+        "recall": 0.7416974169741697,
+        "f1": 0.7821011673151751,
+        "confusion_matrix": [
+          [
+            2153,
+            42
+          ],
+          [
+            70,
+            201
+          ]
+        ]
+      }
+    },
+    "Random Forest": {
+      "threshold": 0.4799999999999999,
+      "validation": {
+        "accuracy": 0.9525210084033613,
+        "precision": 0.7591623036649214,
+        "recall": 0.6839622641509434,
+        "f1": 0.7196029776674938,
+        "confusion_matrix": [
+          [
+            2122,
+            46
+          ],
+          [
+            67,
+            145
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.9578264395782644,
+        "precision": 0.8711111111111111,
+        "recall": 0.7232472324723247,
+        "f1": 0.7903225806451613,
+        "confusion_matrix": [
+          [
+            2166,
+            29
+          ],
+          [
+            75,
+            196
+          ]
+        ]
+      }
+    }
+  }
+}
